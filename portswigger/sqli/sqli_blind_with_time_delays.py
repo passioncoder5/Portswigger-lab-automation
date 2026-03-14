@@ -21,7 +21,7 @@ def main():
 		print(f"Usage: python3 {sys.argv[0]} <target_url>")
 		print(f"Example: python3 {sys.argv[0]} http://example.com/vulnerable_endpoint")
 		sys.exit(1)
-	url = sys.argv[1]
+	url = sys.argv[1].rstrip("/")
 	blind_sqli_time_delay(url)
 if __name__ == "__main__":
 	main()

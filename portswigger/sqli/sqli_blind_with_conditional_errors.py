@@ -28,7 +28,7 @@ def main():
 		print(f"Usage: python3 {sys.argv[0]} <target_url>")
 		print(f"Example: python3 {sys.argv[0]} http://example.com/vulnerable_endpoint")
 		sys.exit(1)
-	url = sys.argv[1]
+	url = sys.argv[1].rstrip("/")
 	s=requests.Session()
 	password=blind_sqli_conditional_errors(s,url)
 	if password:

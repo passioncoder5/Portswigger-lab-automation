@@ -43,6 +43,6 @@ if __name__ == "__main__":
         print(f"[+] Usage: python3 {sys.argv} https://vulnserver.com")
         sys.exit(-1)
     s = requests.Session()
-    url = sys.argv[1]
+    url = sys.argv[1].rstrip("/")
     password = retrive_password(s,url)
     login(s,url,password)

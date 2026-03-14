@@ -21,7 +21,7 @@ if __name__ == "__main__":
 	if len(sys.argv) != 3:
 		print(f"[-] Usage python3 {sys.argv} https://vlunerablewebsite.com ' OR 1=1-- -")
 		sys.exit(-1)
-	url=sys.argv[1]
+	url=sys.argv[1].rstrip("/")
 	payload=sys.argv[2]
 	print(payload)
 	s=requests.Session()

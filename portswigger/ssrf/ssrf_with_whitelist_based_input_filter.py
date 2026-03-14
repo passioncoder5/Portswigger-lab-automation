@@ -18,7 +18,7 @@ if __name__ == "__main__":
 	if len(sys.argv) != 2:
 		print(f"[-] Usage python3 {sys.argv} https://vlunerablewebsite.com")
 		sys.exit(-1)
-	url=sys.argv[1]
+	url=sys.argv[1].rstrip("/")
 	s=requests.Session()
 	delete_user_carlos(s,url)
 
